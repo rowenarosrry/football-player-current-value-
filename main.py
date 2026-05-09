@@ -22,8 +22,11 @@ def main():
     predictions = trainer.predict(X_test)
     Evaluator.show_metrics(y_test, predictions)
 
-    # 5. Visualize
-    Visualizer.plot_correlation(df_cleaned)
+    # 5. Visualize & Generate Report
+    mae, r2 = Evaluator.show_metrics(y_test, predictions)
+    
+    print("Generating MNE Report...")
+    Visualizer.generate_mne_report(df_cleaned, y_test, predictions, mae, r2)
 
 if __name__ == "__main__":
     main()
